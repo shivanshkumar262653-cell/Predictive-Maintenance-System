@@ -1,0 +1,74 @@
+data:
+  raw_path: "data/raw/sensor_data.csv"
+  processed_path: "data/processed/"
+  n_samples: 5000
+  random_seed: 42
+  test_size: 0.2
+  val_size: 0.1
+  failure_rate: 0.25
+
+ann:
+  hidden_layers: [64, 32, 16]
+  dropout_rate: 0.3
+  learning_rate: 0.001
+  epochs: 100
+  batch_size: 32
+  patience: 15
+  random_seed: 42
+  threshold: 0.5
+  paths:
+    model: "models/ann_model.keras"
+    scaler: "models/scaler.pkl"
+    metrics: "models/metrics.pkl"
+    plots: "models/plots/"
+
+fuzzy:
+  temperature:
+    low:    [20,  20,  55,  70]
+    medium: [55,  72,  85]
+    high:   [78,  95, 120]
+  vibration:
+    low:    [0,   0,   2,   4]
+    medium: [3,   5,   8]
+    high:   [7,  10,  15]
+  rotational_speed:
+    low:    [500,  500, 1200, 1600]
+    medium: [1400, 2000, 2600]
+    high:   [2400, 3000, 3500]
+  current:
+    low:    [1,   1,  10,  18]
+    medium: [15,  24,  32]
+    high:   [28,  38,  50]
+  pressure:
+    low:    [0.5, 0.5,  3.0,  4.5]
+    medium: [3.5, 5.0,  6.5]
+    high:   [6.0, 7.5, 10.0]
+  ann_probability:
+    low:    [0.0, 0.0, 0.25, 0.40]
+    medium: [0.30, 0.50, 0.70]
+    high:   [0.60, 0.80,  1.0]
+  risk_output:
+    universe: [0, 100]
+    healthy:  [0,    0,  15,  25]
+    low:      [15,  30,  44]
+    moderate: [38,  52,  65]
+    high:     [58,  72,  82]
+    critical: [75,  88, 100]
+  thresholds:
+    healthy:  25
+    warning:  44
+    high:     65
+    critical: 80
+
+explainability:
+  n_repeats: 10
+  random_seed: 42
+  importance_path: "models/feature_importance.pkl"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  db_path: "data/history.db"
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://localhost:3000"

@@ -1,0 +1,58 @@
+{
+  "source": "Project's own SyntheticDataGenerator (src/data/generator.py)",
+  "synthetic": true,
+  "seed": 42,
+  "inspection": {
+    "rows": 5000,
+    "columns": 7,
+    "missing_by_column": {
+      "temperature": 100,
+      "vibration": 92,
+      "rotational_speed": 96,
+      "current": 111,
+      "pressure": 90,
+      "operating_hours": 84,
+      "failure": 0
+    },
+    "duplicate_rows": 0,
+    "class_counts": {
+      "0": 3875,
+      "1": 1125
+    },
+    "range_violations": {
+      "temperature": 0,
+      "vibration": 0,
+      "rotational_speed": 0,
+      "current": 0,
+      "pressure": 0,
+      "operating_hours": 0
+    }
+  },
+  "rows_after_duplicate_removal": 5000,
+  "duplicates_removed": 0,
+  "split": {
+    "train": {
+      "rows": 3499,
+      "class_counts": {
+        "0": 2712,
+        "1": 787
+      }
+    },
+    "validation": {
+      "rows": 500,
+      "class_counts": {
+        "0": 387,
+        "1": 113
+      }
+    },
+    "test": {
+      "rows": 1001,
+      "class_counts": {
+        "0": 776,
+        "1": 225
+      }
+    }
+  },
+  "preprocessing": "Median imputation and StandardScaler; fit on training features only for split transforms.",
+  "note": "Generated data is not real machine telemetry and cannot establish real-world predictive performance."
+}

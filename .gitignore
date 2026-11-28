@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.env
+venv/
+.venv/
+env/
+
+# Data (raw sensor files - potentially large)
+# Keep the documented raw and processed CSV data in Git for reproducibility.
+data/history.db
+
+# Trained models (large binary files)
+models/*.keras
+models/*.pkl
+models/plots/
+
+# Frontend build
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Notebook checkpoints only (not the notebooks themselves)
+.ipynb_checkpoints/
