@@ -1,0 +1,25 @@
+{
+    "model": "MLPClassifier",
+    "architecture": [
+        6,
+        32,
+        16,
+        1
+    ],
+    "activation": "relu",
+    "optimizer": "adam",
+    "random_state": 42,
+    "features": [
+        "temperature",
+        "vibration",
+        "rotational_speed",
+        "current",
+        "pressure",
+        "operating_hours"
+    ],
+    "target": "failure",
+    "training_iterations": 24,
+    "final_training_loss": 0.09185976807797977,
+    "data_source": "SyntheticDataGenerator",
+    "synthetic_data": true
+}
