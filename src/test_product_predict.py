@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from src.product_predict import predict_one, validate_input
 
 
@@ -51,6 +52,22 @@ class TestProductPredict(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             validate_input(invalid_input)
+
+    def test_missing_model_file(self):
+        with patch("src.product_predict.MODEL_PATH") as mock_path:
+            mock_path.exists.return_value = False
+
+            with self.assertRaises(FileNotFoundError):
+                predict_one(self.valid_input)
+
+    def test_model_recovery(self):
+        result = predict_one(self.valid_input)
+
+        self.assertIn(result["prediction"], [0, 1])
+        self.assertIn(result["label"], [
+            "Failure Predicted",
+            "No Failure Predicted"
+        ])
 
 
 if __name__ == "__main__":
