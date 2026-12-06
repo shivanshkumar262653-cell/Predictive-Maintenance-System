@@ -512,3 +512,52 @@ python src/prepare_data.py
 ```
 
 The executed inspection notebook is [`notebooks/01_data_inspection.ipynb`](notebooks/01_data_inspection.ipynb). The pipeline writes cleaned data and stratified train/validation/test CSVs to `data/processed/`, with the quality report at `data/reports/data_quality_report.md`. All outputs remain synthetic and are for reproducible academic/software testing, not real equipment decisions.
+# Predictive Maintenance System — BhaicharaLabs
+
+Educational predictive-maintenance demonstration using synthetic sensor data and a saved ANN classifier.
+
+## Environment
+
+- Python 3.11.9 (recorded development environment)
+- Streamlit application
+- Dependencies: `requirements-product-v1.txt`
+
+## Quick start
+
+From the repository root in PowerShell:
+
+```powershell
+python -m pip install -r requirements-product-v1.txt
+python -m streamlit run src/app.py
+```
+
+Open the local Streamlit URL printed in the terminal. Enter the six sensor readings and select **Predict Machine Condition**. The application validates values, applies saved median imputation/scaling artifacts, and displays a binary prediction with an educational-use notice.
+
+## Automated tests
+
+```powershell
+python -m unittest src.test_product_predict -v
+```
+
+The shared Step 6 run recorded 7 passing tests. Re-run this command on the final commit before submission.
+
+## Project structure
+
+- `src/app.py` — Streamlit entry point
+- `src/product_predict.py` — input validation and saved-model inference
+- `src/test_product_predict.py` — product tests
+- `notebooks/` — data inspection and ANN notebook
+- `data/` — raw and processed synthetic data
+- `models/` — saved ANN, imputer, scaler and metadata
+- `data/processed/reports/` — metrics and prediction/comparison CSVs
+- `results/` — plots and comparison figures
+- `report/` — final report
+- `presentation/` — editable slides and PDF
+
+## Important limitation
+
+The data is synthetic. This project is an educational demonstration and is not validated for real industrial use. Sensor units should be interpreted only where explicitly documented by the project.
+
+## Team
+
+BhaicharaLabs — Harsh Dedha (Team Leader), Shivansh Kumar (Team Member).
